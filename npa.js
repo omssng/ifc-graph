@@ -1,7 +1,7 @@
 // Сгенерировано build_npa.py — руками не править.
 window.NPA_GRAPH = {
  "meta": {
-  "asof": "2026-10-07",
+  "asof": "2026-10-12",
   "source": "лист «IFC к 16.10» рабочей таблицы проверок"
  },
  "sections": [
@@ -107,11 +107,11 @@ window.NPA_GRAPH = {
    "ord": 0,
    "side": "",
    "disc": "",
-   "sa": "work",
-   "saT": "нужно согласовать",
+   "sa": "done",
+   "saT": "готово",
    "sd": "done",
    "sdT": "готово",
-   "analysis": false,
+   "analysis": true,
    "dev": true
   },
   {
@@ -439,11 +439,11 @@ window.NPA_GRAPH = {
    "ord": 12,
    "side": "",
    "disc": "",
-   "sa": "none",
-   "saT": "нет",
+   "sa": "done",
+   "saT": "готово",
    "sd": "none",
    "sdT": "нет",
-   "analysis": false,
+   "analysis": true,
    "dev": false
   },
   {
@@ -558,7 +558,8 @@ window.NPA_GRAPH = {
     "Сетка осей включена в модель"
    ],
    "clauses": [
-    "4.8.10"
+    "4.8.10",
+    "5.3.2"
    ],
    "sec": "4.8",
    "changed": false,
@@ -568,7 +569,7 @@ window.NPA_GRAPH = {
    ],
    "ord": 17,
    "side": "",
-   "disc": "",
+   "disc": "ar",
    "sa": "done",
    "saT": "готово",
    "sd": "work",
@@ -863,8 +864,8 @@ window.NPA_GRAPH = {
    "disc": "ps",
    "sa": "done",
    "saT": "готово",
-   "sd": "none",
-   "sdT": "нет",
+   "sd": "work",
+   "sdT": "в работе",
    "analysis": true,
    "dev": false
   },
@@ -1048,11 +1049,11 @@ window.NPA_GRAPH = {
    "ord": 35,
    "side": "",
    "disc": "ps",
-   "sa": "none",
-   "saT": "нет",
+   "sa": "done",
+   "saT": "готово",
    "sd": "none",
    "sdT": "нет",
-   "analysis": false,
+   "analysis": true,
    "dev": false
   },
   {
@@ -1101,8 +1102,8 @@ window.NPA_GRAPH = {
    "ord": 37,
    "side": "",
    "disc": "ps",
-   "sa": "none",
-   "saT": "нет",
+   "sa": "work",
+   "saT": "в работе",
    "sd": "done",
    "sdT": "сделано без аналитики",
    "analysis": false,
@@ -1128,11 +1129,11 @@ window.NPA_GRAPH = {
    "ord": 38,
    "side": "",
    "disc": "ar",
-   "sa": "work",
-   "saT": "в работе",
+   "sa": "done",
+   "saT": "готово",
    "sd": "none",
    "sdT": "нет",
-   "analysis": false,
+   "analysis": true,
    "dev": false
   },
   {
@@ -1423,8 +1424,8 @@ window.NPA_GRAPH = {
    "ord": 49,
    "side": "",
    "disc": "ar",
-   "sa": "none",
-   "saT": "нет",
+   "sa": "work",
+   "saT": "в работе",
    "sd": "none",
    "sdT": "нет",
    "analysis": false,
@@ -1607,17 +1608,15 @@ window.NPA_GRAPH = {
    "sec": "6.2",
    "changed": false,
    "role": null,
-   "inModel": [
-    "IFC-95"
-   ],
+   "inModel": [],
    "ord": 56,
    "side": "",
    "disc": "",
-   "sa": "done",
-   "saT": "готово",
+   "sa": "none",
+   "saT": "исключена",
    "sd": "none",
    "sdT": "нет",
-   "analysis": true,
+   "analysis": false,
    "dev": false
   },
   {
