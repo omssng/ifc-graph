@@ -162,6 +162,7 @@
   .box.logic{background:var(--bg);border:1px dashed var(--chipbd)}
   .box.note{background:var(--bg);border:1px solid var(--line)}
   .box.danger{background:rgba(214,69,69,.10);border:1px solid rgba(214,69,69,.45)}
+  .box.v48{background:rgba(139,79,198,.09);border:1px solid rgba(139,79,198,.45)}
   .lnk{display:flex;gap:6px;align-items:baseline;padding:4px 6px;border-radius:6px;cursor:pointer;margin:0 -6px}
   .lnk:hover{background:var(--bg)}
   .lnk .cd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;font-weight:600;color:var(--accent);white-space:nowrap}
@@ -374,6 +375,7 @@
   .al-src{display:inline-block;margin-left:10px;font-size:11px;font-weight:400;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 7px;vertical-align:1px}
   .al-src.guess{border-style:dashed}
   .al-src.rc{color:var(--warn);border-color:rgba(227,165,27,.5)}
+  .al-src.v48{color:var(--chg);border-color:rgba(139,79,198,.5)}
   .al-inh{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:12.5px}
   .al-inh .cap{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:2px 0 6px}
   .al-inh .cap+.fl{margin-bottom:10px}
@@ -403,7 +405,7 @@
   .al-doc .sk{color:var(--muted)}
   .al-tnote{color:var(--muted);font-size:12px;margin-top:10px}
 
-  /* требования в39 дословно — над схемой */
+  /* требования в48 дословно — над схемой */
   #algoNorm{flex:0 0 auto;background:var(--panel);border-bottom:1px solid var(--line);padding:0 20px}
   #algoNorm>summary{cursor:pointer;list-style:none;padding:8px 0;font-size:12px;color:var(--muted);user-select:none}
   #algoNorm>summary::-webkit-details-marker{display:none}
@@ -566,10 +568,10 @@
 <div id="modal"><div class="win"><header><div><h2 id="modalTitle">Выводы анализа</h2><small id="insSub"></small></div><span class="x" id="closeModal">×</span></header><div class="body" id="insBody"></div></div></div>
 
 <script src="vendor/d3.v7.min.js"></script>
-<script src="data.js?v=77"></script>
-<script src="algorithm-model.js?v=77"></script>
-<script src="facts.js?v=77"></script>
-<script src="npa.js?v=77"></script>
+<script src="data.js?v=78"></script>
+<script src="algorithm-model.js?v=78"></script>
+<script src="facts.js?v=78"></script>
+<script src="npa.js?v=78"></script>
 <script>
 (() => {
 'use strict';
@@ -1968,6 +1970,7 @@ function renderDetail() {
   if (n.amb) h += `<div class="box amb"><b>⚠ Внимание.</b> ${esc(n.amb)}${m.desc.length ? `<br><br>Проверка родительская: если при сомнении она вернёт false, каскадом не выполнятся ещё <b>${m.desc.length}</b> дочерних.` : ''}</div>`;
   if (n.logic) h += `<div class="box logic"><b>Предполагаемая логика.</b> ${esc(n.logic)}</div>`;
   if (n.note) h += `<div class="box note">${esc(n.note)}</div>`;
+  if (G.algo && G.algo[n.id] && G.algo[n.id].v48) h += `<div class="box v48"><b>в48: карточку нужно поправить.</b> ${esc(G.algo[n.id].v48)}</div>`;
   h += `<div class="sub">Родители — что должно выполниться раньше (${parents.length}${gate ? ' + допуск' : ''})</div>`;
   h += parents.length ? parents.map(e => linkRow(e, 'in')).join('') : '<div class="hint" style="margin:0">нет — проверка корневая' + (gate ? ', кроме неявного допуска IFC-01' : '') + '</div>';
   if (gate) h += `<div class="hint">Неявный допуск: ${esc(N[GATE_ID].label)} — файл должен читаться парсером.</div>`;
@@ -2308,7 +2311,7 @@ function renderAlgo() {
   svgA.call(alZoom).on('dblclick.zoom', null);
   alFit();
 }
-// ── требования в39 дословно: пункты, таблицы и приложения, на которые ссылается проверка (модель/нормы_в39.json) ──
+// ── требования в48 дословно: пункты, таблицы и приложения, на которые ссылается проверка (модель/нормы_в48.json) ──
 let alNormOpen = true;
 function alNormHtml(cid) {
   const n = N[cid], r = n.refs, Nm = G.norms;
@@ -2324,7 +2327,7 @@ function alNormHtml(cid) {
     const body = ap.items.slice(i0 < 0 ? ap.items.length : i0).map(x => x.table ? table(x.table, false) : `<p>${esc(x.p)}</p>`).join('');
     return `<details class="nx"><summary>Приложение ${esc(a)}${name ? ' — ' + esc(name) : ''}</summary>${body}</details>`;
   }).join('');
-  return `<summary><b>Требования в39 — дословно</b>${esc(n.p)}<span class="car">▾</span></summary><div class="nb">${h}</div>`;
+  return `<summary><b>Требования в48 — дословно</b>${esc(n.p)}<span class="car">▾</span></summary><div class="nb">${h}</div>`;
 }
 function openAlgo(cid) {
   if (!G.algo || !G.algo[cid]) return;
@@ -2333,8 +2336,9 @@ function openAlgo(cid) {
   $('#algoCode').textContent = N[cid].label;
   const rc = G.algo[cid].recheck;
   $('#algoTitle').innerHTML = `${esc(N[cid].n)}<span class="al-src ${src === 'требование' ? 'guess' : ''}">${esc(AL_SRC[src])}</span>`
-    + (rc ? `<span class="al-src rc" title="Схема построена раньше, чем обновилась карточка — её ещё нужно сверить">${esc(rc)} — схема не сверена</span>` : '');
-  $('#algoNotes').innerHTML = `<b>Уточнения и границы схемы.</b> ${esc(G.algo[cid].notes || '')} <small>Схема показывает логику обработки, а не запускает проверку. Статус «на проверку» не является автоматической ошибкой; правила внешнего каскада этим не изменены.</small>`;
+    + (rc ? `<span class="al-src rc" title="Схема построена раньше, чем обновилась карточка — её ещё нужно сверить">${esc(rc)} — схема не сверена</span>` : '')
+    + (G.algo[cid].v48 ? `<span class="al-src v48" title="${esc(G.algo[cid].v48)}">в48: карточку нужно поправить</span>` : '');
+  $('#algoNotes').innerHTML = (G.algo[cid].v48 ? `<div class="box v48" style="margin:0 0 6px"><b>в48: что поправить в карточке.</b> ${esc(G.algo[cid].v48)} Схема ниже — по действующей карточке.</div>` : '') + `<b>Уточнения и границы схемы.</b> ${esc(G.algo[cid].notes || '')} <small>Схема показывает логику обработки, а не запускает проверку. Статус «на проверку» не является автоматической ошибкой; правила внешнего каскада этим не изменены.</small>`;
   const nb = $('#algoNorm');
   nb.innerHTML = alNormHtml(cid);
   nb.style.display = nb.innerHTML ? '' : 'none';
