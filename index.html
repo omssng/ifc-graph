@@ -292,6 +292,8 @@
   .colhead.big{font-size:11.5px;fill:var(--ink);font-weight:600}
   .colhead.sub{font-size:10px;fill:var(--muted)}
   .colhead.none{fill:var(--dim);font-style:italic}
+  .npacl{font-size:12px;color:var(--muted);margin:4px 0;line-height:1.4}
+  .npacl b{color:var(--ink);font-weight:600;margin-right:4px;white-space:nowrap}
 
   /* ───── Рейтинг ───── */
   #rank h2{font-size:15px;margin:0 0 4px}
@@ -460,12 +462,12 @@
 
 
     <fieldset id="npaBox" style="display:none">
-      <legend>Порядок по пунктам в39</legend>
-      <div class="hint" style="margin:0 0 8px">Отдельная схема, не связанная со связями в остальных видах. Колонки — разделы требований в39 в порядке документа, внутри — проверки по номерам пунктов. Следующий раздел выполняется, только если прошли все проверки предыдущего; внутри раздела проверки независимы.</div>
+      <legend>Порядок по пунктам в48</legend>
+      <div class="hint" style="margin:0 0 8px">Отдельная схема, не связанная со связями в остальных видах. Колонки — разделы требований в48 в порядке документа, внутри — проверки по номерам пунктов. Следующий раздел выполняется, только если прошли все проверки предыдущего; внутри раздела проверки независимы.</div>
       <label class="chk"><input type="checkbox" id="npaPsAr"><span>ЦИМ ПС и ЦИМ АР — параллельно<small>разделы 5.2 и 5.3 не ждут друг друга; проверки сразу на ПС и АР остаются в общей цепочке</small></span></label>
       <label class="chk"><input type="checkbox" id="npaVed"><span>Ведомость и аннотации — отдельная ветка<small>не зависят от IFC-файлов и не блокируют их</small></span></label>
       <label class="chk"><input type="checkbox" id="npaLinks"><span>Связи между карточками<small>из модели связей (остальные виды): что именно проверка берёт у другой. Красный пунктир — связь против порядка пунктов, точки — внутри одного раздела</small></span></label>
-      <label class="chk"><input type="checkbox" id="npaEmpty" checked><span>Разделы без проверок<small>пустые колонки — разделы в39, по которым в таблице нет ни одной проверки</small></span></label>
+      <label class="chk"><input type="checkbox" id="npaEmpty" checked><span>Разделы без проверок<small>пустые колонки — разделы в48, по которым нет ни одной проверки</small></span></label>
       <div class="btns"><button class="btn flat" id="copyNpa">Скопировать в буфер: номер + пункт + ступень</button></div>
       <div class="hint" id="npaSrc"></div>
     </fieldset>
@@ -543,13 +545,13 @@
       <button data-v="cascade" class="on">Каскад</button>
       <button data-v="lanes" hidden>Дорожки</button>
       <button data-v="branches" title="Строки по типу файла → разделу ЦИМ → подветке">Строки</button>
-      <button id="moreBtn" title="Матрица, рейтинг, данные → нормы, порядок по пунктам в39">Дополнительно ▸</button>
+      <button id="moreBtn" title="Матрица, рейтинг, данные → нормы, порядок по пунктам в48">Дополнительно ▸</button>
     </div>
     <div class="seg" id="moreSeg" role="group" aria-label="Дополнительно" style="display:none">
       <button data-v="matrix">Матрица</button>
       <button data-v="rank">Рейтинг</button>
       <button data-v="facts">Данные → нормы</button>
-      <button data-v="npa" title="Проверки строго в порядке пунктов требований в39: колонки — разделы документа">По пунктам в39</button>
+      <button data-v="npa" title="Проверки строго в порядке пунктов требований в48: колонки — разделы документа">По пунктам в48</button>
     </div>
     </div>
     <div class="pill" id="counter" style="display:none"></div>
@@ -568,10 +570,10 @@
 <div id="modal"><div class="win"><header><div><h2 id="modalTitle">Выводы анализа</h2><small id="insSub"></small></div><span class="x" id="closeModal">×</span></header><div class="body" id="insBody"></div></div></div>
 
 <script src="vendor/d3.v7.min.js"></script>
-<script src="data.js?v=78"></script>
-<script src="algorithm-model.js?v=78"></script>
-<script src="facts.js?v=78"></script>
-<script src="npa.js?v=78"></script>
+<script src="data.js?v=79"></script>
+<script src="algorithm-model.js?v=79"></script>
+<script src="facts.js?v=79"></script>
+<script src="npa.js?v=79"></script>
 <script>
 (() => {
 'use strict';
@@ -1362,9 +1364,9 @@ function brSelect(id) {
 }
 
 
-// ───────── вид «По пунктам в39» ─────────
+// ───────── вид «По пунктам в48» ─────────
 // Своя модель, не связанная со связями остальных видов: проверки стоят в порядке пунктов
-// требований; «коробка» = раздел в39 (× ветка, если включены галочки). Коробка ждёт все
+// требований; «коробка» = раздел в48 (× ветка, если включены галочки). Коробка ждёт все
 // коробки более ранних разделов своей ветки; внутри коробки проверки независимы.
 const NPA = window.NPA_GRAPH;
 const NPA_C = Object.fromEntries(NPA.checks.map(c => [c.id, c]));
@@ -1434,14 +1436,29 @@ function npaModel() {
 }
 const npaCnt = c => S.cnt === 'next' ? npaM.cnt[c.id].next : S.cnt === 'all' ? npaM.cnt[c.id].all : 0;
 const npaMatch = (c, q) => (c.label + ' ' + c.title + ' ' + c.parts.join(' ') + ' ' + c.clauses.join(' ')).toLowerCase().includes(q);
+// текст пункта в48 одной строкой (первая строка пункта, без двоеточия в конце)
+const npaClText = k => { const t = G.norms && G.norms.clauses[k]; return t ? t.split('\n')[0].replace(/:$/, '') : ''; };
+// название раздела столбиком: слова по строкам не длиннее n знаков, не больше m строк, дальше «…»
+function npaWrap(text, n, m) {
+  const lines = [];
+  text.split(/\s+/).filter(Boolean).forEach(w => {
+    const last = lines.length ? lines[lines.length - 1] : null;
+    if (last !== null && (last + ' ' + w).length <= n) lines[lines.length - 1] = last + ' ' + w; else lines.push(w);
+  });
+  if (lines.length > m) { lines.length = m; lines[m - 1] = trunc(lines[m - 1] + ' …', n).replace(/ …$/, '…'); }
+  return lines;
+}
+const npaHead = (s, has) => npaWrap(has ? s.title : s.short, has ? 34 : 14, 3);
 const npaClauses = c => 'п. ' + (c.clauses.length > 2 ? c.clauses.slice(0, 2).join(', ') + ' +' + (c.clauses.length - 2) : c.clauses.join(', '));
 
 function drawNpa() {
   npaM = npaModel();
-  const GX = 64, GY = 10, PAD = 10, TOP = 58, EW = 92;
+  const GX = 64, GY = 10, PAD = 10, EW = 92, LH = 13;
   const rows = NPA_ROWS.filter(([k]) => npaM.boxes.some(b => b.g === k));
   const multi = rows.length > 1, LM = multi ? 150 : 24;
   const secs = NPA.sections.filter(s => S.npaEmpty || npaM.boxes.some(b => b.sec === s.key));
+  const hasSec = s => npaM.boxes.some(b => b.sec === s.key);
+  const TOP = 38 + Math.max(1, ...secs.map(s => npaHead(s, hasSec(s)).length)) * LH + 10;
   const colX = {};
   let x = LM;
   secs.forEach(s => {
@@ -1464,10 +1481,14 @@ function drawNpa() {
     const n = NPA.checks.filter(c => c.sec === s.key).length;
     const cx = colX[s.key] + (has ? 0 : 4);
     gRoot.append('text').attr('class', 'colhead big' + (has ? '' : ' none')).attr('x', cx).attr('y', 22).text(s.key + (has ? ' · ' + n : ''));
-    gRoot.append('text').attr('class', 'colhead sub' + (has ? '' : ' none')).attr('x', cx).attr('y', 38)
-      .text(has ? trunc(s.short, 30) : 'нет проверок').append('title').text(s.key + ' ' + s.title);
-    if (!has) gRoot.append('rect').attr('class', 'npabox empty').attr('x', colX[s.key]).attr('y', TOP).attr('width', EW).attr('height', H - TOP).attr('rx', 10)
-      .append('title').text(`${s.key} ${s.title}: в таблице нет ни одной проверки по этому разделу`);
+    const ht = gRoot.append('text').attr('class', 'colhead sub' + (has ? '' : ' none')).attr('x', cx).attr('y', 38);
+    npaHead(s, has).forEach((l, i) => ht.append('tspan').attr('x', cx).attr('y', 38 + i * LH).text(l));
+    ht.append('title').text(s.key + ' ' + s.title);
+    if (!has) {
+      gRoot.append('rect').attr('class', 'npabox empty').attr('x', colX[s.key]).attr('y', TOP).attr('width', EW).attr('height', H - TOP).attr('rx', 10)
+        .append('title').text(`${s.key} ${s.title}: нет ни одной проверки по этому разделу`);
+      gRoot.append('text').attr('class', 'colhead sub none').attr('x', colX[s.key] + EW / 2).attr('y', TOP + 18).attr('text-anchor', 'middle').text('нет проверок');
+    }
   });
   if (multi) rows.forEach(([k, name]) => {
     gRoot.append('text').attr('class', 'lanelabel').attr('x', 8).attr('y', rowY[k] + 18).text(name);
@@ -1522,15 +1543,15 @@ function drawNpa() {
 let npaEdgeSel = null;
 function npaShape(g) {
   g.attr('class', 'node').attr('data-id', d => d.id);
-  g.append('title').text(d => { const c = NPA_C[d.id]; return c.label + ' — ' + c.title + '\n' + npaClauses(c); });
+  g.append('title').text(d => { const c = NPA_C[d.id]; return c.label + ' — ' + c.title + '\n' + c.clauses.map(k => 'п. ' + k + (npaClText(k) ? ' — ' + trunc(npaClText(k), 150) : '')).join('\n'); });
   g.append('rect').attr('class', 'card').attr('width', NW).attr('height', NH2).attr('rx', 8);
   g.append('rect').attr('class', 'stripe').attr('width', 5).attr('height', NH2 - 10).attr('x', 0).attr('y', 5).attr('rx', 2.5)
     .attr('fill', d => { const r = NPA_C[d.id].role; return r ? cssv('--r-' + r) : cssv('--line'); });
   g.append('text').attr('class', 'id').attr('x', 14).attr('y', 18).text(d => NPA_C[d.id].label);
   g.append('text').attr('class', 'nm').attr('x', 14).attr('y', 34).text(d => trunc(NPA_C[d.id].title, 29));
   g.append('text').attr('class', 'cl').attr('x', 14).attr('y', 49).text(d => trunc(npaClauses(NPA_C[d.id]), 26));
-  g.filter(d => NPA_C[d.id].changed).append('text').attr('class', 'chg').attr('x', NW - 10).attr('y', 49).attr('text-anchor', 'end').text('изм. в39')
-    .append('title').text('Норма изменилась или появилась в в39 (отметка из таблицы)');
+  g.filter(d => NPA_C[d.id].changed).append('text').attr('class', 'chg').attr('x', NW - 10).attr('y', 49).attr('text-anchor', 'end').text('изм. в48')
+    .append('title').text('Пункт изменился или появился в в48 по сравнению с проектом от 01.12');
   const st = g.append('g').attr('transform', `translate(${NW - 13},13)`);
   st.each(function (d) {
     const c = NPA_C[d.id], el = d3.select(this);
@@ -1574,7 +1595,7 @@ function npaRestyle() {
     el.select('text').attr('x', right - w / 2).text(label);
     el.select('title').text(S.cnt === 'next'
       ? `${v} — проверок в следующем разделе цепочки: они не запустятся, если ${c.label} не пройдёт`
-      : `${v} — проверок всего после ${c.label} по цепочке пунктов в39`);
+      : `${v} — проверок всего после ${c.label} по цепочке пунктов в48`);
   });
 }
 function npaSelect(id) {
@@ -1592,10 +1613,10 @@ function renderNpaDetail() {
   const grp = NPA_ROWS.find(([key]) => key === b.g)[1];
   let h = `<span class="x" id="dx">×</span>
     <div class="code">${esc(c.label)}</div><div class="title">${esc(c.title)}</div>
-    <div class="tags"><span class="tag">${esc(sec.key + ' ' + sec.short)}</span>${S.npaPsAr || S.npaVed ? `<span class="tag">${esc(grp)}</span>` : ''}${c.changed ? '<span class="tag" style="color:var(--chg);border-color:var(--chg)">изменилась в в39</span>' : ''}<span class="tag">${c.dev ? 'разработка: готово' : c.analysis ? 'аналитика: готово' : 'аналитика не отмечена'}</span></div>`;
+    <div class="tags"><span class="tag">${esc(sec.key + ' ' + sec.short)}</span>${S.npaPsAr || S.npaVed ? `<span class="tag">${esc(grp)}</span>` : ''}${c.changed ? '<span class="tag" style="color:var(--chg);border-color:var(--chg)" title="по сравнению с проектом от 01.12">изменилась в в48</span>' : ''}<span class="tag">${c.dev ? 'разработка: готово' : c.analysis ? 'аналитика: готово' : 'аналитика не отмечена'}</span></div>`;
   if (c.parts.length > 1) h += `<div class="desc">${c.parts.map(p => '— ' + esc(p)).join('<br>')}</div>`;
-  h += `<div style="color:var(--muted);font-size:12px;margin-top:6px">Пункты в39: ${esc(c.clauses.join(', '))}</div>
-    <div style="color:var(--muted);font-size:12px">Раздел: ${esc(sec.key + ' ' + sec.title)}</div>`;
+  h += `<div style="color:var(--muted);font-size:12px;margin-top:6px">Раздел: ${esc(sec.key + ' ' + sec.title)}</div>`;
+  h += `<div class="sub">Пункты в48 (${c.clauses.length})</div>` + c.clauses.map(k => `<div class="npacl"><b>п. ${esc(k)}</b>${esc(trunc(npaClText(k) || '—', 220))}</div>`).join('');
   if (c.role) h += `<div class="box note">Разметка в таблице: <b style="color:var(--r-${c.role})">${esc(NPA_ROLE[c.role])}</b></div>`;
   h += `<div class="sub">Цепочка по пунктам</div><div class="kv">
     <span>Ступень (раздел по порядку)</span><b>${k.step} из ${npaM.steps}</b>
@@ -1626,7 +1647,7 @@ function renderNpaDetail() {
 async function copyNpa() {
   if (!npaM) npaM = npaModel();
   const rows = NPA.checks.slice().sort((a, b) => npaM.cnt[a.id].step - npaM.cnt[b.id].step || a.ord - b.ord);
-  const tsv = 'Номер проверки\tПункт в39\tРаздел в39\tСтупень\tПроверок после\n'
+  const tsv = 'Номер проверки\tПункт в48\tРаздел в48\tСтупень\tПроверок после\n'
     + rows.map(c => [c.label, c.clauses[0], c.sec, npaM.cnt[c.id].step, npaM.cnt[c.id].all].join('\t')).join('\n');
   const btn = $('#copyNpa'), txt = btn.textContent;
   const done = ok => { btn.textContent = ok ? `Скопировано: ${rows.length} строк ✓` : 'Не удалось скопировать'; setTimeout(() => { btn.textContent = txt; }, 2200); };
@@ -1851,7 +1872,7 @@ const VIEW_DESC = {
     'Сверху — проверки с самым широким каскадом: их исход важнее всего сделать точным. Сортировка — кликом по заголовку столбца.'],
   facts: ['<b>Данные → нормы</b>: слева — блоки данных, которые извлекаются из файлов один раз; справа — проверки, которые применяют к ним требования.',
     'Клик по блоку — показать проверки, которые его используют.'],
-  npa: ['<b>По пунктам в39</b> — другой взгляд на порядок: проверки строго по разделам требований. Колонка — раздел документа, рамка — группа его проверок, внутри они независимы.',
+  npa: ['<b>По пунктам в48</b> — другой взгляд на порядок: проверки строго по разделам требований. Колонка — раздел документа, рамка — группа его проверок, внутри они независимы.',
     'Стрелка — следующий раздел ждёт, пока пройдут все проверки предыдущего. Связи модели здесь не используются — только порядок пунктов.'],
 };
 function renderViewDesc() {
@@ -1888,7 +1909,7 @@ function renderLegend() {
       + dot('<circle cx="6" cy="6" r="4.4" fill="none" stroke="var(--dim)" stroke-width="1.6" stroke-dasharray="2 2"/>', 'аналитика не отмечена');
     h += '<h4>Полоса слева — разметка в таблице</h4>' + Object.keys(NPA_ROLE).map(r => `<div class="li"><span class="sw" style="background:var(--r-${r})"></span>${esc(NPA_ROLE[r])}</div>`).join('')
       + '<div class="li"><span class="sw" style="background:var(--line)"></span>не размечено</div>'
-      + '<div class="li"><b style="color:var(--chg);font-size:10px">изм. в39</b>&nbsp;норма изменилась или новая</div>';
+      + '<div class="li"><b style="color:var(--chg);font-size:10px">изм. в48</b>&nbsp;пункт изменился или новый</div>';
     if (S.cnt) h += '<h4>Число на карточке</h4><div class="hint" style="margin-top:0">' + (S.cnt === 'next'
       ? '→ N — сколько проверок в следующем разделе не запустятся, если эта не пройдёт.'
       : 'Σ N — сколько проверок всего стоят после неё по цепочке пунктов.') + '</div>'
@@ -2456,7 +2477,7 @@ function glossary() {
     { t: 'Вид «Все пути»', p: 'Все возможные пути движения по графу сразу. Слева — один контейнер TRM (общее начало), от него веером расходятся полосы: путь файла ЦИМ ПС, путь ЦИМ АР, путь ЦИМ ПС + АР вместе, путь ЦИМ БФ, путь XML, путь аннотаций BCF, путь 2D-документации. В каждой полосе — полная копия всех проверок, которые этот файл проходит, от IFC-01 до последнего узла, со своими связями и своим счётчиком; общие проверки повторяются в каждой полосе. В полосах ПС и АР есть и совместные проверки (классы, реквизиты участка, ТЭП, своды) — у них метка ↤N: нужны ещё проверки из другого пути. Метка N↦ — результат проверки нужен в других путях. Полосы включаются и выключаются в левой панели, «только» — одна полоса.' },
     { t: 'Выбор файла на узле IFC-01', p: 'У карточки IFC-01 (проверка формата — с неё начинается путь любого IFC-файла) над карточкой есть плашка «файл: все ▼» — по клику раскрывается список (все файлы, ЦИМ ПС, ЦИМ АР, ЦИМ БФ — можно отметить несколько, например ПС и АР вместе) — какой IFC-файл сейчас проходит проверки. Граф при этом не перестраивается: насыщенными остаются проверки, которые этот файл проходит (контейнер TRM, общие проверки ПС, АР и БФ, проверки своего раздела и совместные проверки ПС и АР), остальные становятся серыми. Работает в «Каскаде», «Дорожках» и «Строках»; в режиме копий общих проверок насыщенными остаются только копии выбранного раздела.' },
     { t: 'Вид «Строки»', p: 'Те же проверки и связи, что в «Каскаде», но разложенные по дорожкам: сначала контейнер TRM, затем аннотации BCF, треки IFC, внизу XML (ведомость и ТЭП) и 2D-документация. Ползунок «Детализация строк» — насколько подробно делить по вертикали: по типу файла → по разделам ЦИМ (общие для АР, ПС и БФ; ПС; АР; ПС и АР вместе; БФ) → по подветкам разделов (например, в ПС: участок, парковки, пожарные проезды, зонирование). Ползунок «Развёртка слоёв» делит по горизонтали.<br><br>Клик по названию дорожки на схеме показывает одну ветку целиком: от TRM через всё, что должно пройти раньше, до последнего узла, к которому она ведёт. Карточки из других веток, попавшие на этот путь, — бледные с пунктирной рамкой. Метка ↤N слева на карточке — проверке нужны ещё N проверок из скрытых веток (например, ТЭП ждёт и ПС, и АР); N↦ справа — её результат уходит в скрытые ветки. Наведите на метку — будет список.' },
-    { t: 'Вид «По пунктам в39»', p: 'Отдельная схема, не связанная со связями остальных видов (их собирали по смыслу проверок). Здесь проверки стоят строго в порядке требований в39: колонки — разделы документа (4.1 форматы, 4.3 имена файлов, 4.6 координация … 7 ТЭП), внутри колонки — проверки по возрастанию номеров пунктов. Источник — лист «IFC к 16.10» рабочей таблицы; раздел проверки определяется по первому указанному в таблице пункту.<br><br>Правило цепочки: проверки следующего раздела запускаются, только если прошли все проверки предыдущих разделов; внутри одного раздела проверки независимы. Пустые колонки — разделы в39, по которым в таблице нет ни одной проверки.<br><br>Две галочки меняют цепочку: «ЦИМ ПС и ЦИМ АР — параллельно» (разделы 5.2 и 5.3 не ждут друг друга) и «Ведомость и аннотации — отдельная ветка» (не зависят от IFC-файлов). Число на карточке: → — сколько проверок в следующем разделе ждут эту; Σ — сколько всего стоят после неё.<br><br>Флажок «Связи между карточками» дорисовывает поверх разделов связи из модели связей (как в «Каскаде»): какая проверка что берёт у какой, цвет — вид связи, при наведении — что передаётся. Красный пунктир — связь против порядка пунктов (проверка по в39 идёт раньше той, от которой зависит по смыслу), точечная дуга — связь внутри одного раздела, который по правилу цепочки считается независимым. Это места, где логика проверок и порядок требований расходятся — их стоит обсудить.' },
+    { t: 'Вид «По пунктам в48»', p: 'Отдельная схема, не связанная со связями остальных видов (их собирали по смыслу проверок). Здесь проверки стоят строго в порядке требований в48: колонки — разделы документа (4.1 форматы, 4.3 имена файлов, 4.6 координация … 7 ТЭП), внутри колонки — проверки по возрастанию номеров пунктов. Над колонкой — номер раздела, число проверок и название раздела из текста требований. Состав проверок и статусы — лист «IFC к 16.10» рабочей таблицы; пункты в48 — из модели графа, которая ведётся по карточкам (у проверок, которых в модели нет, номер из таблицы переведён из в39 в в48); раздел проверки определяется по первому пункту. Отметка «изм. в48» — пункт изменился или появился в в48 по сравнению с проектом от 01.12; тексты пунктов — в подсказке карточки и в панели справа.<br><br>Правило цепочки: проверки следующего раздела запускаются, только если прошли все проверки предыдущих разделов; внутри одного раздела проверки независимы. Пустые колонки — разделы в48, по которым нет ни одной проверки.<br><br>Две галочки меняют цепочку: «ЦИМ ПС и ЦИМ АР — параллельно» (разделы 5.2 и 5.3 не ждут друг друга) и «Ведомость и аннотации — отдельная ветка» (не зависят от IFC-файлов). Число на карточке: → — сколько проверок в следующем разделе ждут эту; Σ — сколько всего стоят после неё.<br><br>Флажок «Связи между карточками» дорисовывает поверх разделов связи из модели связей (как в «Каскаде»): какая проверка что берёт у какой, цвет — вид связи, при наведении — что передаётся. Красный пунктир — связь против порядка пунктов (проверка по в48 идёт раньше той, от которой зависит по смыслу), точечная дуга — связь внутри одного раздела, который по правилу цепочки считается независимым. Это места, где логика проверок и порядок требований расходятся — их стоит обсудить.' },
     { t: 'Связи в обход цепочки', p: 'Настоящие зависимости любого вида (выбор файлов, данные, правило, смысловая), которые не меняют порядок выполнения: дочерняя и так стоит после родителя через другую цепочку. Пример: IFC-02 → IFC-59 → IFC-102 — цепочка, а IFC-02 → IFC-102 — связь в обход цепочки (IFC-102 напрямую берёт у IFC-02 список элементов без строки в приложении 2). По умолчанию показаны — галочка «Связи в обход цепочки».' },
   ];
 }
@@ -2642,7 +2663,7 @@ function bind() {
 
 // ───────── старт ─────────
 $('#asof').textContent = 'порядок выполнения и каскад пропусков · срез на ' + G.meta.asof.split('-').reverse().join('.');
-$('#npaSrc').innerHTML = 'Источник: ' + esc(NPA.meta.source) + ', срез на ' + NPA.meta.asof.split('-').reverse().join('.') + '.'
+$('#npaSrc').innerHTML = 'Состав и статусы: ' + esc(NPA.meta.source) + ', срез на ' + NPA.meta.asof.split('-').reverse().join('.') + '. Пункты — по в48; «изм. в48» — по сравнению с проектом от 01.12.'
   + (NPA.notes.length ? '<br>По таблице: ' + NPA.notes.map(esc).join('; ') + '.' : '');
 readHash();
 buildFilters();

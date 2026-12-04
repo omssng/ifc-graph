@@ -2,7 +2,9 @@
 window.NPA_GRAPH = {
  "meta": {
   "asof": "2026-10-12",
-  "source": "лист «IFC к 16.10» рабочей таблицы проверок"
+  "source": "лист «IFC к 16.10» рабочей таблицы проверок",
+  "edition": "в48",
+  "base": "проект от 01.12"
  },
  "sections": [
   {
@@ -96,7 +98,8 @@ window.NPA_GRAPH = {
    ],
    "clauses": [
     "4.1.1",
-    "4.1.2"
+    "4.1.2",
+    "4.1.3"
    ],
    "sec": "4.1",
    "changed": false,
@@ -125,7 +128,7 @@ window.NPA_GRAPH = {
     "4.1.2"
    ],
    "sec": "4.1",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-96"
@@ -177,7 +180,7 @@ window.NPA_GRAPH = {
     "4.1.3.2"
    ],
    "sec": "4.1",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-93"
@@ -230,7 +233,7 @@ window.NPA_GRAPH = {
     "4.1.4.3"
    ],
    "sec": "4.1",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-108"
@@ -257,7 +260,7 @@ window.NPA_GRAPH = {
     "4.1.4.5"
    ],
    "sec": "4.1",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-109"
@@ -285,7 +288,7 @@ window.NPA_GRAPH = {
     "4.4"
    ],
    "sec": "4.1",
-   "changed": false,
+   "changed": true,
    "role": null,
    "inModel": [
     "IFC-05"
@@ -317,7 +320,7 @@ window.NPA_GRAPH = {
     "4.3.1.6"
    ],
    "sec": "4.3",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-11-19"
@@ -343,14 +346,14 @@ window.NPA_GRAPH = {
     "Единая система координат, отметок и угла поворота. Что проверять: единая система координат и угол поворота."
    ],
    "clauses": [
-    "4.6.4",
-    "4.6.5",
     "4.6.1",
+    "4.6.2",
     "4.6.3",
-    "4.6.2"
+    "4.6.4",
+    "4.6.5"
    ],
    "sec": "4.6",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-21",
@@ -379,7 +382,7 @@ window.NPA_GRAPH = {
     "4.7.1"
    ],
    "sec": "4.7",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-25"
@@ -405,7 +408,7 @@ window.NPA_GRAPH = {
     "4.7.2"
    ],
    "sec": "4.7",
-   "changed": false,
+   "changed": true,
    "role": null,
    "inModel": [
     "IFC-26"
@@ -431,7 +434,7 @@ window.NPA_GRAPH = {
     "4.7.2"
    ],
    "sec": "4.7",
-   "changed": false,
+   "changed": true,
    "role": null,
    "inModel": [
     "IFC-27"
@@ -509,7 +512,7 @@ window.NPA_GRAPH = {
     "4.8.3"
    ],
    "sec": "4.8",
-   "changed": false,
+   "changed": true,
    "role": null,
    "inModel": [
     "IFC-30"
@@ -558,8 +561,7 @@ window.NPA_GRAPH = {
     "Сетка осей включена в модель"
    ],
    "clauses": [
-    "4.8.10",
-    "5.3.2"
+    "4.8.10"
    ],
    "sec": "4.8",
    "changed": false,
@@ -569,7 +571,7 @@ window.NPA_GRAPH = {
    ],
    "ord": 17,
    "side": "",
-   "disc": "ar",
+   "disc": "",
    "sa": "done",
    "saT": "готово",
    "sd": "work",
@@ -718,7 +720,7 @@ window.NPA_GRAPH = {
     "5.1.3"
    ],
    "sec": "5.1",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-92"
@@ -741,10 +743,13 @@ window.NPA_GRAPH = {
     "Учитывать только RusSet_*"
    ],
    "clauses": [
-    "5.1.5"
+    "5.1.6",
+    "5.1.8",
+    "5.1.9",
+    "5.1.10"
    ],
    "sec": "5.1",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-72"
@@ -768,6 +773,7 @@ window.NPA_GRAPH = {
    ],
    "clauses": [
     "5.1.7",
+    "5.1.8",
     "5.1.9"
    ],
    "sec": "5.1",
@@ -796,7 +802,9 @@ window.NPA_GRAPH = {
    "clauses": [
     "5.2.2",
     "5.2.5",
-    "5.2.6"
+    "5.2.6",
+    "5.2.7",
+    "5.2.8"
    ],
    "sec": "5.2",
    "changed": true,
@@ -823,7 +831,11 @@ window.NPA_GRAPH = {
    ],
    "clauses": [
     "5.2.2",
-    "5.2.6"
+    "5.2.10",
+    "5.2.12",
+    "5.2.13",
+    "5.2.17",
+    "5.2.28"
    ],
    "sec": "5.2",
    "changed": true,
@@ -850,11 +862,11 @@ window.NPA_GRAPH = {
    ],
    "clauses": [
     "5.2.2",
-    "5.2.7",
-    "5.2.8"
+    "5.2.9",
+    "5.2.29"
    ],
    "sec": "5.2",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-52"
@@ -878,12 +890,11 @@ window.NPA_GRAPH = {
    ],
    "clauses": [
     "5.2.2",
-    "5.2.14",
-    "5.2.15",
-    "5.2.16"
+    "5.2.22",
+    "5.2.24"
    ],
    "sec": "5.2",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-97"
@@ -907,7 +918,9 @@ window.NPA_GRAPH = {
    ],
    "clauses": [
     "5.2.2",
-    "5.2.17"
+    "5.2.14",
+    "5.2.15",
+    "5.2.16"
    ],
    "sec": "5.2",
    "changed": true,
@@ -959,10 +972,11 @@ window.NPA_GRAPH = {
     "Расчет площади поверхностей ЦИМ ПС по 2D-площади"
    ],
    "clauses": [
-    "5.2.17"
+    "5.2.20",
+    "5.2.26"
    ],
    "sec": "5.2",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-101"
@@ -985,7 +999,7 @@ window.NPA_GRAPH = {
     "Соответствие классов IFC элементам из приложений"
    ],
    "clauses": [
-    "5.2.18",
+    "5.2.25",
     "5.3.9"
    ],
    "sec": "5.2",
@@ -1012,10 +1026,10 @@ window.NPA_GRAPH = {
     "IfcBuildingElementProxy для раздела ЦИМ ПС"
    ],
    "clauses": [
-    "5.2.18"
+    "5.2.25"
    ],
    "sec": "5.2",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-110"
@@ -1038,10 +1052,10 @@ window.NPA_GRAPH = {
     "Атрибутивный состав ЦИМ ПС по приложению"
    ],
    "clauses": [
-    "5.2.19"
+    "5.2.26"
    ],
    "sec": "5.2",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-59"
@@ -1064,7 +1078,7 @@ window.NPA_GRAPH = {
     "параметры ГЗК/ГПЗУ/ППТ для IfcSite"
    ],
    "clauses": [
-    "5.2.20",
+    "5.2.27",
     "5.3.6"
    ],
    "sec": "5.2",
@@ -1091,7 +1105,7 @@ window.NPA_GRAPH = {
     "Минимальный атрибутивный состав для ЦИМ ПС, которых нет в приложении"
    ],
    "clauses": [
-    "5.2.25"
+    "5.2.35"
    ],
    "sec": "5.2",
    "changed": false,
@@ -1117,11 +1131,11 @@ window.NPA_GRAPH = {
     "Состав элементов ЦИМ АР по таблице"
    ],
    "clauses": [
-    "5.3.1",
-    "5.3.9"
+    "5.3.2",
+    "5.3.25"
    ],
    "sec": "5.3",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-60"
@@ -1147,7 +1161,7 @@ window.NPA_GRAPH = {
     "5.3.3"
    ],
    "sec": "5.3",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-64"
@@ -1175,7 +1189,7 @@ window.NPA_GRAPH = {
     "5.3.13"
    ],
    "sec": "5.3",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-65-66"
@@ -1229,7 +1243,7 @@ window.NPA_GRAPH = {
     "5.3.12"
    ],
    "sec": "5.3",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-106"
@@ -1256,7 +1270,7 @@ window.NPA_GRAPH = {
     "5.3.15"
    ],
    "sec": "5.3",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-68"
@@ -1279,10 +1293,12 @@ window.NPA_GRAPH = {
     "Машиноместа в подземном паркинге"
    ],
    "clauses": [
-    "5.3.16"
+    "5.3.18",
+    "5.3.19",
+    "5.3.25"
    ],
    "sec": "5.3",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-100"
@@ -1305,10 +1321,10 @@ window.NPA_GRAPH = {
     "Парковочные места для инвалидов моделируются в ЦИМ ПС"
    ],
    "clauses": [
-    "5.3.17"
+    "5.3.19"
    ],
    "sec": "5.3",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-111"
@@ -1331,11 +1347,11 @@ window.NPA_GRAPH = {
     "Информационные конструкции (вывески) в ЦИМ АР"
    ],
    "clauses": [
-    "5.3.18",
-    "5.3.19"
+    "5.3.20",
+    "5.3.21"
    ],
    "sec": "5.3",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-105"
@@ -1358,12 +1374,12 @@ window.NPA_GRAPH = {
     "Этап проектирования: атрибут RUS_Stage"
    ],
    "clauses": [
-    "5.3.20",
-    "5.3.21",
-    "5.3.22"
+    "5.3.22",
+    "5.3.23",
+    "5.3.24"
    ],
    "sec": "5.3",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-104"
@@ -1386,11 +1402,11 @@ window.NPA_GRAPH = {
     "Атрибутивный состав элементов ЦИМ АР по приложению"
    ],
    "clauses": [
-    "5.3.23",
-    "5.3.24"
+    "5.3.25",
+    "5.3.26"
    ],
    "sec": "5.3",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-70"
@@ -1413,7 +1429,7 @@ window.NPA_GRAPH = {
     "Элементы ЦИМ отсутствующие в приложении"
    ],
    "clauses": [
-    "5.3.25"
+    "5.3.27"
    ],
    "sec": "5.3",
    "changed": false,
@@ -1442,7 +1458,7 @@ window.NPA_GRAPH = {
     "6.1.2"
    ],
    "sec": "6.1",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-74"
@@ -1468,7 +1484,7 @@ window.NPA_GRAPH = {
     "6.1.4"
    ],
    "sec": "6.1",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-75"
@@ -1549,10 +1565,12 @@ window.NPA_GRAPH = {
    "clauses": [
     "6.2.1",
     "6.3.1",
+    "6.3.2",
+    "6.3.3",
     "6.3.4"
    ],
    "sec": "6.2",
-   "changed": false,
+   "changed": true,
    "role": null,
    "inModel": [
     "IFC-88-1",
@@ -1580,7 +1598,7 @@ window.NPA_GRAPH = {
     "6.2.4"
    ],
    "sec": "6.2",
-   "changed": false,
+   "changed": true,
    "role": null,
    "inModel": [
     "IFC-112"
@@ -1630,11 +1648,10 @@ window.NPA_GRAPH = {
     "7.1",
     "7.2",
     "7.3",
-    "7.4",
-    "5.3.11"
+    "7.4"
    ],
    "sec": "7",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-89",
@@ -1643,7 +1660,7 @@ window.NPA_GRAPH = {
    ],
    "ord": 57,
    "side": "",
-   "disc": "ar",
+   "disc": "",
    "sa": "none",
    "saT": "нет",
    "sd": "work",
@@ -1659,10 +1676,10 @@ window.NPA_GRAPH = {
     "Значение основных ТЭП в формате XML"
    ],
    "clauses": [
-    "7.4"
+    "7.5"
    ],
    "sec": "7",
-   "changed": true,
+   "changed": false,
    "role": null,
    "inModel": [
     "IFC-103"
