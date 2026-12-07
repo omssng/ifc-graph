@@ -100,15 +100,27 @@
   #dockBtn:hover{color:var(--ink)}
   body.dock-open #dockBtn{bottom:calc(100% - 1px)}
   body.dock-open #dockBtn svg{transform:rotate(180deg)}
-  #dockRow{display:none;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px 26px;padding:10px 16px 12px;background:var(--panel);border-top:1px solid var(--line);font-size:11px}
+  #dockRow{display:none;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px 26px;padding:8px 16px 8px;line-height:1.35;background:var(--panel);border-top:1px solid var(--line);font-size:11px}
   body.dock-open #dockRow{display:flex}
   #dockRow .dcol{max-width:300px}
   #dockRow .dcol h4{margin-top:0;white-space:nowrap}
   #dockRow .dcol .hint{max-width:210px;margin-top:4px}
-  #dockRow .dcol.st{display:grid;grid-template-columns:auto auto;column-gap:14px;align-content:start}
+  #dockRow .dcol .hint.blk{margin-top:2px !important;max-width:none;white-space:nowrap}
+  #dockRow .li{padding:0;min-height:15px}
+  /* статусы: слева значки, справа цвета; значок и квадрат в одинаковой ячейке 18px */
+  #dockRow .dcol.st{display:grid;grid-template-columns:auto auto;column-gap:18px;row-gap:1px;align-content:start;align-items:center}
   #dockRow .dcol.st h4,#dockRow .dcol.st .hint{grid-column:1 / -1}
-  #dockRow .li.kx .ex{right:auto;left:0;bottom:calc(100% + 8px)}
-  #dockRow .glos{align-self:flex-end;margin:0}
+  #dockRow .dcol.st .li:nth-child(2){grid-area:2 / 1}
+  #dockRow .dcol.st .li:nth-child(3){grid-area:3 / 1}
+  #dockRow .dcol.st .li:nth-child(4){grid-area:2 / 2}
+  #dockRow .dcol.st .li:nth-child(5){grid-area:3 / 2}
+  #dockRow .dcol.st .li:nth-child(6){grid-area:4 / 2}
+  #dockRow .dcol.st .li > :first-child:not(.sw){flex:0 0 18px;width:18px;margin:0;display:flex;justify-content:center;align-items:center}
+  #dockRow .dcol.st .li > .sw{margin:0 3.5px}
+  /* пример связи всплывает правее текста и не закрывает соседние строки */
+  #dockRow .li.kx .ex{right:auto;left:calc(100% + 14px);bottom:-6px}
+  #dockRow a.glos{display:inline-block;margin-top:6px;color:var(--muted)}
+  #dockRow a.glos:hover{color:var(--ink)}
   /* описание вида и ссылки — по левому краю текста галочек «Показывать», тем же кеглем, что их пояснения */
   #viewDesc,#filtBtn,#exportSvg{margin-left:28px}
   #viewDesc .hint{margin:0 0 6px;font-size:11px;line-height:1.35}
@@ -608,10 +620,10 @@
 <div id="modal"><div class="win"><header><div><h2 id="modalTitle">Выводы анализа</h2><small id="insSub"></small></div><span class="x" id="closeModal">×</span></header><div class="body" id="insBody"></div></div></div>
 
 <script src="vendor/d3.v7.min.js"></script>
-<script src="data.js?v=82"></script>
-<script src="algorithm-model.js?v=82"></script>
-<script src="facts.js?v=82"></script>
-<script src="npa.js?v=82"></script>
+<script src="data.js?v=83"></script>
+<script src="algorithm-model.js?v=83"></script>
+<script src="facts.js?v=83"></script>
+<script src="npa.js?v=83"></script>
 <script>
 (() => {
 'use strict';
@@ -1955,7 +1967,7 @@ function renderDock() {
   row.innerHTML = '';
   let col = null;
   [...$('#legend').children].forEach(ch => {
-    if (ch.matches('a.glos')) { row.append(ch.cloneNode(true)); col = null; return; }
+    if (ch.matches('a.glos')) { (row.querySelector('.dcol') || row).append(ch.cloneNode(true)); return; }
     if (ch.tagName === 'H4' || !col) {
       col = document.createElement('div');
       col.className = 'dcol' + (ch.textContent.startsWith('Статусы (') ? ' st' : '');
@@ -1995,7 +2007,7 @@ function renderLegendBox() {
       h += '<h4>Связи между карточками (из модели)</h4>' + KIND_ORDER.filter(k => k !== 'agg').map(k => kindRow(k, `<svg width="26" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="var(--k-${k})" stroke-width="2.2"/></svg>`)).join('')
         + `<div class="li"><svg width="26" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="var(--muted)" stroke-width="2" stroke-dasharray="2 3"/></svg>внутри одного раздела — ${n('same')}</div>`
         + `<div class="li"><svg width="26" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="var(--fail)" stroke-width="2" stroke-dasharray="6 4"/></svg>против порядка пунктов — ${n('back')}</div>`
-        + `<div class="hint" style="margin-top:2px">По порядку пунктов — ${n('fwd')}. Наведите на линию — что передаётся.</div>`;
+        + `<div class="hint" style="margin-top:2px">По порядку пунктов — ${n('fwd')}.</div>`;
     }
     if (S.npaSel) h += '<h4>Выбор</h4><div class="li"><span class="sw" style="background:var(--anc)"></span>раньше по цепочке</div><div class="li"><span class="sw" style="background:var(--desc)"></span>ждут её</div>';
     el.innerHTML = h + GLOS_LINK;
@@ -2013,8 +2025,8 @@ function renderLegendBox() {
         + `<div class="hint" style="margin:2px 0 0">Клик по плашке — подобрать цвет. ${Object.keys(userColors).length ? '<a class="glos" data-copycol style="margin:0">Скопировать цвета</a> · <a class="glos" data-resetcol style="margin:0">Сбросить</a>' : ''}</div>`;
     }
   }
-  h += '<h4>Связи <span style="text-transform:none;letter-spacing:0;font-weight:400">· наведите — пример</span></h4>' + KIND_ORDER.map(k => kindRow(k, `<svg width="26" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="var(--k-${k})" stroke-width="2.2" ${k === 'agg' ? 'stroke-dasharray="2 4"' : ''}/></svg>`)).join('');
-  h += '<div class="hint" style="margin-top:4px">' + 'Все линии, кроме свода, блокируют.' + ' <b>Наведите на линию</b> — что передаёт связь и зачем она.</div>';
+  h += '<h4>Связи</h4>' + KIND_ORDER.map(k => kindRow(k, `<svg width="26" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="var(--k-${k})" stroke-width="2.2" ${k === 'agg' ? 'stroke-dasharray="2 4"' : ''}/></svg>`)).join('');
+  h += '<div class="hint blk" style="margin-top:4px">Все линии, кроме свода, блокируют.</div>';
   if (S.view !== 'matrix') h += '<h4>Значки у номера</h4>'
     + '<div class="li"><b style="color:var(--warn)">⚠</b>&nbsp;открытый вопрос</div>'
     + '<div class="li"><b style="color:var(--chg)">⚠</b>&nbsp;карточку поправить под в48</div>';
