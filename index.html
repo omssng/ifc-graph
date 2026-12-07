@@ -104,7 +104,10 @@
   #dockBtn:hover{color:var(--ink)}
   body.dock-open #dockBtn{bottom:calc(100% - 1px)}
   body.dock-open #dockBtn svg{transform:rotate(180deg)}
-  #dockRow{display:none;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:8px 26px;padding:8px 16px 8px;line-height:1.35;background:var(--panel);border-top:1px solid var(--line);font-size:11px}
+  /* колонки не переносятся: уменьшаются до 60%, дальше края обрезаются поровну (см. fitDock) */
+  #dockIn{display:flex;flex:0 0 auto;width:max-content;align-items:flex-start;gap:26px}
+  #dockIn .dcol{flex:0 0 auto}
+  #dockRow{display:none;justify-content:center;overflow-x:clip;padding:8px 0;line-height:1.35;background:var(--panel);border-top:1px solid var(--line);font-size:11px}
   body.dock-open #dockRow{display:flex}
   #dockRow .dcol{max-width:300px}
   #dockRow .dcol h4{margin-top:0;white-space:nowrap}
@@ -624,10 +627,10 @@
 <div id="modal"><div class="win"><header><div><h2 id="modalTitle">Выводы анализа</h2><small id="insSub"></small></div><span class="x" id="closeModal">×</span></header><div class="body" id="insBody"></div></div></div>
 
 <script src="vendor/d3.v7.min.js"></script>
-<script src="data.js?v=86"></script>
-<script src="algorithm-model.js?v=86"></script>
-<script src="facts.js?v=86"></script>
-<script src="npa.js?v=86"></script>
+<script src="data.js?v=87"></script>
+<script src="algorithm-model.js?v=87"></script>
+<script src="facts.js?v=87"></script>
+<script src="npa.js?v=87"></script>
 <script>
 (() => {
 'use strict';
@@ -1966,9 +1969,10 @@ function pickColor(k) {
 const GLOS_LINK = '<a class="glos">Словарь терминов</a>';
 // подвал: те же блоки, что в коробке справа, по колонке на заголовок
 function renderDock() {
-  const row = $('#dockRow');
+  const row = document.createElement('div');
+  row.id = 'dockIn';
   $('#dock').style.display = S.view === 'rank' ? 'none' : '';
-  row.innerHTML = '';
+  $('#dockRow').replaceChildren(row);
   let col = null;
   [...$('#legend').children].forEach(ch => {
     if (ch.matches('a.glos')) { (row.querySelector('.dcol') || row).append(ch.cloneNode(true)); return; }
@@ -1982,7 +1986,16 @@ function renderDock() {
   placeDock();
 }
 // коробка справа стоит над открытым подвалом, чтобы их можно было сравнить
+const DOCK_MIN = 0.6;   // меньше не уменьшаем
+function fitDock() {
+  const box = $('#dockRow'), row = $('#dockIn');
+  if (!row || !box.clientWidth) return;
+  row.style.zoom = 1;
+  const need = row.getBoundingClientRect().width;
+  row.style.zoom = Math.max(DOCK_MIN, Math.min(1, (box.clientWidth - 32) / need));
+}
 function placeDock() {
+  fitDock();
   const h = document.body.classList.contains('dock-open') && S.view !== 'rank' ? $('#dockRow').offsetHeight : 0;
   $('#legend').style.bottom = (h ? h + 30 : 12) + 'px';
 }
