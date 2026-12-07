@@ -97,6 +97,9 @@
   /* подвал на всю ширину окна и не двигается: боковые панели ложатся поверх него */
   #dock{position:fixed;left:0;right:0;bottom:0;z-index:8}
   aside,#detail{position:relative;z-index:20}
+  /* коробка обозначений справа скрыта с v85 (обозначения — в подвале). Чтобы вернуть, удалить следующую строку.
+     Сам элемент нужен: подвал собирается из его содержимого */
+  #legend{display:none !important}
   #dockBtn{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:48px;height:21px;padding:0;display:flex;align-items:center;justify-content:center;
     background:var(--panel);color:var(--muted);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;box-shadow:0 -3px 10px rgba(16,24,40,.12);clip-path:inset(-14px -14px 0 -14px);cursor:pointer}
   #dockBtn:hover{color:var(--ink)}
@@ -622,10 +625,10 @@
 <div id="modal"><div class="win"><header><div><h2 id="modalTitle">Выводы анализа</h2><small id="insSub"></small></div><span class="x" id="closeModal">×</span></header><div class="body" id="insBody"></div></div></div>
 
 <script src="vendor/d3.v7.min.js"></script>
-<script src="data.js?v=84"></script>
-<script src="algorithm-model.js?v=84"></script>
-<script src="facts.js?v=84"></script>
-<script src="npa.js?v=84"></script>
+<script src="data.js?v=85"></script>
+<script src="algorithm-model.js?v=85"></script>
+<script src="facts.js?v=85"></script>
+<script src="npa.js?v=85"></script>
 <script>
 (() => {
 'use strict';
