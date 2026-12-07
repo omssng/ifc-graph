@@ -194,6 +194,7 @@
   .node .id{font:700 11.5px ui-monospace,"SF Mono",Menlo,Consolas,monospace;fill:var(--ink)}
   .node .nm{font-size:10px;fill:var(--muted)}
   .node .amb{font-size:11px;fill:var(--warn)}
+  .node .v48m{font-size:11px;fill:var(--chg)}
   .node .cnt rect{fill:var(--chipbg);stroke:var(--chipbd);stroke-width:1}
   .node .cnt text{font:700 10.5px ui-monospace,"SF Mono",Menlo,Consolas,monospace;fill:var(--chipink);font-variant-numeric:tabular-nums}
   .node:hover .card{stroke:var(--glow)}
@@ -570,10 +571,10 @@
 <div id="modal"><div class="win"><header><div><h2 id="modalTitle">Выводы анализа</h2><small id="insSub"></small></div><span class="x" id="closeModal">×</span></header><div class="body" id="insBody"></div></div></div>
 
 <script src="vendor/d3.v7.min.js"></script>
-<script src="data.js?v=79"></script>
-<script src="algorithm-model.js?v=79"></script>
-<script src="facts.js?v=79"></script>
-<script src="npa.js?v=79"></script>
+<script src="data.js?v=80"></script>
+<script src="algorithm-model.js?v=80"></script>
+<script src="facts.js?v=80"></script>
+<script src="npa.js?v=80"></script>
 <script>
 (() => {
 'use strict';
@@ -938,6 +939,14 @@ function secTag(g, h) {
 }
 const trunc = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
 
+// что поправить в карточке под в48 (пусто — править не нужно)
+const v48Of = id => {
+  const own = x => (G.algo && G.algo[x] && G.algo[x].v48) || '';
+  const m = !own(id) && id.match(/^IFC-(\d+)-(\d+)$/);   // объединённая карточка («По пунктам»: IFC-89-91)
+  if (m) for (let i = +m[1]; i <= +m[2]; i++) if (own('IFC-' + i)) return own('IFC-' + i);
+  return own(id);
+};
+
 function nodeShape(g) {
   g.attr('class', d => { const n = N[d.base || d.id]; return 'node an-' + n.an + ' dev-' + n.dev; }).attr('data-id', d => d.id);
   g.append('title').text(d => { const n = N[d.base || d.id]; return n.label + ' — ' + n.n + (d.copyOf ? '\nкопия общей проверки в разделе «' + d.copyOf + '»' : '') + (d.inPath ? '\n' + d.inPath : '') + ('\nаналитика: ' + n.anT + ' · код: ' + n.devT) + ('\nвес: ' + W_NAME[n.w]) + (n.amb ? '\n⚠ ' + n.amb : ''); });
@@ -947,6 +956,8 @@ function nodeShape(g) {
   const idt = g.append('text').attr('class', 'id').attr('x', 14).attr('y', 18);
   idt.append('tspan').text(d => N[d.base || d.id].label);
   idt.filter(d => N[d.base || d.id].amb).append('tspan').attr('dx', 5).attr('class', 'amb').text('⚠');
+  idt.filter(d => v48Of(d.base || d.id)).append('tspan').attr('dx', 5).attr('class', 'v48m').text('⚠')
+    .append('title').text(d => 'в48: карточку нужно поправить. ' + v48Of(d.base || d.id));
   g.append('text').attr('class', 'nm').attr('x', 14).attr('y', 34).text(d => trunc(N[d.base || d.id].n, 24));
   // статусы: аналитика (лист) и код (</>), цвет — состояние из таблицы проверок
   const st = g.append('g').attr('class', 'stat');
@@ -1547,7 +1558,10 @@ function npaShape(g) {
   g.append('rect').attr('class', 'card').attr('width', NW).attr('height', NH2).attr('rx', 8);
   g.append('rect').attr('class', 'stripe').attr('width', 5).attr('height', NH2 - 10).attr('x', 0).attr('y', 5).attr('rx', 2.5)
     .attr('fill', d => { const r = NPA_C[d.id].role; return r ? cssv('--r-' + r) : cssv('--line'); });
-  g.append('text').attr('class', 'id').attr('x', 14).attr('y', 18).text(d => NPA_C[d.id].label);
+  const nid = g.append('text').attr('class', 'id').attr('x', 14).attr('y', 18);
+  nid.append('tspan').text(d => NPA_C[d.id].label);
+  nid.filter(d => v48Of(d.id)).append('tspan').attr('dx', 5).attr('fill', 'var(--chg)').text('⚠')
+    .append('title').text(d => 'в48: карточку нужно поправить. ' + v48Of(d.id));
   g.append('text').attr('class', 'nm').attr('x', 14).attr('y', 34).text(d => trunc(NPA_C[d.id].title, 29));
   g.append('text').attr('class', 'cl').attr('x', 14).attr('y', 49).text(d => trunc(npaClauses(NPA_C[d.id]), 26));
   g.filter(d => NPA_C[d.id].changed).append('text').attr('class', 'chg').attr('x', NW - 10).attr('y', 49).attr('text-anchor', 'end').text('изм. в48')
@@ -1909,7 +1923,8 @@ function renderLegend() {
       + dot('<circle cx="6" cy="6" r="4.4" fill="none" stroke="var(--dim)" stroke-width="1.6" stroke-dasharray="2 2"/>', 'аналитика не отмечена');
     h += '<h4>Полоса слева — разметка в таблице</h4>' + Object.keys(NPA_ROLE).map(r => `<div class="li"><span class="sw" style="background:var(--r-${r})"></span>${esc(NPA_ROLE[r])}</div>`).join('')
       + '<div class="li"><span class="sw" style="background:var(--line)"></span>не размечено</div>'
-      + '<div class="li"><b style="color:var(--chg);font-size:10px">изм. в48</b>&nbsp;пункт изменился или новый</div>';
+      + '<div class="li"><b style="color:var(--chg);font-size:10px">изм. в48</b>&nbsp;пункт изменился или новый</div>'
+      + '<div class="li"><b style="color:var(--chg)">⚠</b>&nbsp;карточку поправить под в48</div>';
     if (S.cnt) h += '<h4>Число на карточке</h4><div class="hint" style="margin-top:0">' + (S.cnt === 'next'
       ? '→ N — сколько проверок в следующем разделе не запустятся, если эта не пройдёт.'
       : 'Σ N — сколько проверок всего стоят после неё по цепочке пунктов.') + '</div>'
@@ -1939,6 +1954,9 @@ function renderLegend() {
   }
   h += '<h4>Связи <span style="text-transform:none;letter-spacing:0;font-weight:400">· наведите — пример</span></h4>' + KIND_ORDER.map(k => kindRow(k, `<svg width="26" height="8"><line x1="0" y1="4" x2="24" y2="4" stroke="var(--k-${k})" stroke-width="2.2" ${k === 'agg' ? 'stroke-dasharray="2 4"' : ''}/></svg>`)).join('');
   h += '<div class="hint" style="margin-top:4px">' + 'Все линии, кроме свода, блокируют.' + ' <b>Наведите на линию</b> — что передаёт связь и зачем она.</div>';
+  if (S.view !== 'matrix') h += '<h4>Значки у номера</h4>'
+    + '<div class="li"><b style="color:var(--warn)">⚠</b>&nbsp;открытый вопрос</div>'
+    + '<div class="li"><b style="color:var(--chg)">⚠</b>&nbsp;карточку поправить под в48</div>';
   if (S.showSt && S.view !== 'matrix') h += '<h4>Статусы (значки в углу карточки)</h4>' +
       `<div class="li">${stIcon('an', 'done')}<span>аналитика</span></div><div class="li">${stIcon('dev', 'done')}<span>разработка (код)</span></div>` +
       '<div class="li"><span class="sw" style="background:var(--dim)"></span>нет</div>' +
@@ -2467,6 +2485,7 @@ function glossary() {
     { t: 'Развёртка слоёв и очередь в слое', p: 'Внутри одного слоя проверки друг от друга не зависят, но порядок всё равно есть: сверху вниз — очередь выполнения. Сначала лёгкие проверки (заголовок файла, имена, значения атрибутов, система координат, отметки), потом средние (обход элементов, сопоставление с таблицами приложений), в конце тяжёлые (геометрия, топология, 3D-пересечения, расчёты по телам): если не прошла лёгкая проверка, тяжёлую нет смысла запускать и нагружать сервис. Внутри одного веса — сначала те, от которых зависит больше проверок. Ползунок «Развёртка слоёв» (по умолчанию 20 столбцов) раскладывает эту очередь вправо: слой 3 становится столбцами 3А, 3Б, 3в…, до конца вправо весь граф вытягивается в одну линию. Стрелок назад при этом не появляется.' },
     { t: 'Правило каскада', p: 'Одно для всех: если проверка не прошла хотя бы для одного файла или раздела, она не прошла целиком, и все её дочерние проверки не выполняются — дальше по цепочке ничего не пропускается. Исключение — своды (IFC-21, IFC-44): они собирают итог и в каскаде не участвуют.' },
     { t: 'Виды связей между проверками', p: 'Стрелка на схеме — не просто «после», а конкретная зависимость одного из шести видов:', h: `<div style="margin-top:4px">${kindLi}</div>` },
+    { t: 'Фиолетовый значок ⚠', p: 'Стоит после номера проверки, если её карточку нужно поправить под версию 48 требований к ЦИМ АГР (или учесть изменения при написании, если карточки ещё нет). Что именно поправить — в подсказке значка, в фиолетовой плашке справа и в окне алгоритма.' },
     { t: 'Обратить внимание', p: 'Значок ⚠ сразу после номера проверки и жёлтая плашка «Внимание» в карточке: там записан открытый вопрос. Значит: у этой проверки есть ситуации, где по имеющимся данным нельзя однозначно сказать «пройдено» или «не пройдено» — например, что-то в модели можно понять двумя способами, нормативный порог не задан явно, или нужного признака в модели просто нет. Пример — открытый вопрос в самой карточке. Если такая проверка ещё и родительская, сомнение каскадом гасит все её дочерние проверки — сколько именно, видно в самой карточке.' },
     { t: 'Основание связи: «в аналитике» / «по коду» / «предположение»', p: 'Серый или жёлтый значок рядом с каждой связью в карточке проверки — откуда взята эта связь.<br><br><b>«в аналитике»</b> — прямо написано в карточке проверки или в командной аналитике.<br><b>«по коду»</b> — не написано явно, но видно по тому, как связь реализована в существующем коде.<br><b>«предположение»</b> (жёлтый) — связь для проверки, у которой ещё нет ни кода, ни аналитики: логика продумана по смыслу нормы, но не подтверждена, стоит перепроверить, когда аналитика появится.' },
     { t: 'Статусы проверки: аналитика и код', p: 'Два значка в правом верхнем углу карточки на схеме: лист — аналитика, &lt;/&gt; — разработка (код). Цвет значка — состояние: серый — нет, жёлтый — в работе, зелёный — готово.<br><br>Статусы берутся автоматически из рабочей таблицы проверок (лист «IFC к 16.10», колонки «Аналитика» и «Разработка») при каждой сборке графа.<br><br><b>Аналитика:</b> «готово» — зелёный; назначен исполнитель или «нужно согласовать» — жёлтый; пусто или «отложено» — серый.<br><b>Разработка:</b> «готово» и «сделано без аналитики» — зелёный; «в процессе MR», «в работе», «пауза» — жёлтый; пусто — серый.<br><br>Точная формулировка из таблицы — в карточке проверки справа и в подсказке при наведении. Пунктирная рамка карточки — аналитики нет; если для такой проверки записана предполагаемая логика, она показана в карточке справа.' },
