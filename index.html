@@ -107,6 +107,16 @@
   .btn.danger{border-color:var(--fail);color:var(--fail)}
   .btns{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 
+  /* левая панель скрыта по умолчанию; кнопка и поиск — всегда в левом верхнем углу холста */
+  body:not(.side-open) aside{display:none}
+  #finder{position:absolute;left:12px;top:12px;z-index:8;display:flex;gap:8px;align-items:flex-start}
+  #finder #sideBtn{width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;flex:0 0 36px}
+  body.side-open #sideBtn{color:var(--accent)}
+  #finder .fbox{width:230px}
+  #finder input[type=search]{height:36px;background:var(--panel);box-shadow:var(--shadow)}
+  #finder #results{background:var(--panel);border:1px solid var(--line);border-radius:9px;box-shadow:var(--shadow);padding:4px;max-height:60vh;overflow:auto}
+  #finder #results:empty,#finder:not(:focus-within) #results{display:none}
+
   main{flex:1;position:relative;height:100%;min-width:0}
   #stage{position:absolute;inset:0;overflow:hidden}
   #svg{width:100%;height:100%;display:block;cursor:grab}
@@ -454,10 +464,6 @@
 <aside>
   <h1>Граф зависимостей IFC-проверок<small id="asof">порядок выполнения и каскад пропусков</small></h1>
   <div class="scroll">
-    <fieldset style="border-top:0;padding-top:6px">
-      <input type="search" id="q" placeholder="Поиск: код, название, слово…">
-      <div id="results"></div>
-    </fieldset>
 
 
 
@@ -536,6 +542,15 @@
 </aside>
 
 <main>
+  <div id="finder">
+    <button type="button" class="btn" id="sideBtn" title="Показать панель" aria-label="показать или скрыть левую панель" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9.5 4v16"/></svg>
+    </button>
+    <div class="fbox">
+      <input type="search" id="q" placeholder="Поиск: код, название, слово…" autocomplete="off">
+      <div id="results"></div>
+    </div>
+  </div>
   <div id="stage"><svg id="svg"></svg><div id="filePick"><button id="fpBtn" title="Какой IFC-файл сейчас проходит проверки. Граф не меняется: у проверок, которые этот файл не проходит, уходит насыщенность"><span class="dot"></span><span class="lab">файл:</span><b id="fpVal">все</b><span class="car">▼</span></button><div id="fpMenu" role="listbox"><div class="cap">Какие файлы проходят · можно несколько</div><div class="it" data-v=""><span class="dot"></span>Все файлы<span class="ok">✓</span></div><div class="it" data-v="ps"><span class="dot"></span>ЦИМ ПС<span class="ok">✓</span></div><div class="it" data-v="ar"><span class="dot"></span>ЦИМ АР<span class="ok">✓</span></div><div class="it" data-v="bf"><span class="dot"></span>ЦИМ БФ<span class="ok">✓</span></div></div></div></div>
   <div id="rank"></div>
   <div id="factsView"></div>
@@ -571,10 +586,10 @@
 <div id="modal"><div class="win"><header><div><h2 id="modalTitle">Выводы анализа</h2><small id="insSub"></small></div><span class="x" id="closeModal">×</span></header><div class="body" id="insBody"></div></div></div>
 
 <script src="vendor/d3.v7.min.js"></script>
-<script src="data.js?v=80"></script>
-<script src="algorithm-model.js?v=80"></script>
-<script src="facts.js?v=80"></script>
-<script src="npa.js?v=80"></script>
+<script src="data.js?v=81"></script>
+<script src="algorithm-model.js?v=81"></script>
+<script src="facts.js?v=81"></script>
+<script src="npa.js?v=81"></script>
 <script>
 (() => {
 'use strict';
@@ -2666,6 +2681,20 @@ function bind() {
   $('#algoFit').addEventListener('click', alFit);
   $('#algoNorm').addEventListener('toggle', () => { alNormOpen = $('#algoNorm').open; if ($('#algo').classList.contains('on') && alView === 'h') alFit(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('#algo').classList.contains('on')) closeAlgo(); else if ($('#filePick').classList.contains('open')) $('#filePick').classList.remove('open'); else if ($('#modal').classList.contains('on')) $('#modal').classList.remove('on'); else select(null); } });
+  // левая панель: показать / скрыть; поиск при узком холсте уезжает под верхние кнопки, чтобы не наезжать на них
+  const placeFinder = () => {
+    const f = $('#finder'), tb = document.querySelector('.topbar');
+    f.style.top = f.getBoundingClientRect().right + 12 > tb.getBoundingClientRect().left ? '58px' : '12px';
+  };
+  new ResizeObserver(placeFinder).observe(document.querySelector('main'));
+  $('#sideBtn').addEventListener('click', () => {
+    const open = document.body.classList.toggle('side-open');
+    $('#sideBtn').title = open ? 'Скрыть панель' : 'Показать панель';
+    $('#sideBtn').setAttribute('aria-expanded', open);
+    if (!['rank', 'facts'].includes(S.view)) fit(false);
+    placeFilePick();
+  });
+  $('#results').addEventListener('mousedown', e => e.preventDefault());   // чтобы список не закрылся раньше клика
   $('#q').addEventListener('input', e => {
     S.q = e.target.value;
     const q = S.q.trim().toLowerCase();
