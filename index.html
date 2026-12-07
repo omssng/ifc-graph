@@ -92,15 +92,31 @@
   .fork a{color:var(--accent);font-size:11px;cursor:pointer;visibility:hidden}
   .fork:hover a{visibility:visible}
   .fork.lvl1{margin-left:18px}
-  #openInsights{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:7}
+  #openInsights{position:absolute;top:12px;right:12px;z-index:7;height:36px}
+  /* подвал с условными обозначениями: спрятан внизу, поднимается хлястиком */
+  #dock{position:absolute;left:0;right:0;bottom:0;z-index:8}
+  #dockBtn{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:48px;height:21px;padding:0;display:flex;align-items:center;justify-content:center;
+    background:var(--panel);color:var(--muted);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;box-shadow:0 -3px 10px rgba(16,24,40,.12);clip-path:inset(-14px -14px 0 -14px);cursor:pointer}
+  #dockBtn:hover{color:var(--ink)}
+  body.dock-open #dockBtn{bottom:calc(100% - 1px)}
+  body.dock-open #dockBtn svg{transform:rotate(180deg)}
+  #dockRow{display:none;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:10px 26px;padding:10px 16px 12px;background:var(--panel);border-top:1px solid var(--line);font-size:11px}
+  body.dock-open #dockRow{display:flex}
+  #dockRow .dcol{max-width:300px}
+  #dockRow .dcol h4{margin-top:0;white-space:nowrap}
+  #dockRow .dcol .hint{max-width:210px;margin-top:4px}
+  #dockRow .dcol.st{display:grid;grid-template-columns:auto auto;column-gap:14px;align-content:start}
+  #dockRow .dcol.st h4,#dockRow .dcol.st .hint{grid-column:1 / -1}
+  #dockRow .li.kx .ex{right:auto;left:0;bottom:calc(100% + 8px)}
+  #dockRow .glos{align-self:flex-end;margin:0}
   /* описание вида и ссылки — по левому краю текста галочек «Показывать», тем же кеглем, что их пояснения */
   #viewDesc,#filtBtn,#exportSvg{margin-left:28px}
   #viewDesc .hint{margin:0 0 6px;font-size:11px;line-height:1.35}
   #viewDesc b{color:var(--ink);font-weight:600}
   .glos{display:inline-block;margin-top:8px;color:var(--accent);cursor:pointer;font-size:12px}
   .glos:hover{text-decoration:underline}
-  #legend .glos{display:inline-block;margin-top:8px;color:var(--accent);cursor:pointer;font-size:12px}
-  #legend .glos:hover{text-decoration:underline}
+  :is(#legend,#dockRow) .glos{display:inline-block;margin-top:8px;color:var(--accent);cursor:pointer;font-size:12px}
+  :is(#legend,#dockRow) .glos:hover{text-decoration:underline}
   .btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:12px;box-shadow:var(--shadow)}
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.flat{box-shadow:none}
@@ -136,18 +152,18 @@
 
   #legend{position:absolute;right:12px;bottom:12px;z-index:6;background:var(--panel);border:1px solid var(--line);border-radius:9px;
     box-shadow:var(--shadow);padding:8px 11px;font-size:11px;max-width:290px}
-  #legend h4{margin:6px 0 3px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
-  #legend h4:first-child{margin-top:0}
-  #legend .li{display:flex;align-items:center;gap:7px;padding:1px 0}
-  #legend .sw{width:11px;height:11px;border-radius:3px;flex:0 0 11px}
-  #legend svg{flex:0 0 26px}
-  #legend .li.kx{position:relative;cursor:help;border-radius:5px;margin:0 -4px;padding:1px 4px}
-  #legend .li.kx:hover{background:var(--bg)}
-  #legend .li.kx .ex{display:none;position:absolute;right:calc(100% + 14px);bottom:-6px;width:270px;padding:8px 10px;background:var(--panel);
+  :is(#legend,#dockRow) h4{margin:6px 0 3px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+  :is(#legend,#dockRow) h4:first-child{margin-top:0}
+  :is(#legend,#dockRow) .li{display:flex;align-items:center;gap:7px;padding:1px 0}
+  :is(#legend,#dockRow) .sw{width:11px;height:11px;border-radius:3px;flex:0 0 11px}
+  :is(#legend,#dockRow) svg{flex:0 0 26px}
+  :is(#legend,#dockRow) .li.kx{position:relative;cursor:help;border-radius:5px;margin:0 -4px;padding:1px 4px}
+  :is(#legend,#dockRow) .li.kx:hover{background:var(--bg)}
+  :is(#legend,#dockRow) .li.kx .ex{display:none;position:absolute;right:calc(100% + 14px);bottom:-6px;width:270px;padding:8px 10px;background:var(--panel);
     border:1px solid var(--line);border-left:3px solid var(--kc);border-radius:8px;box-shadow:var(--shadow);font-size:11.5px;line-height:1.45;color:var(--ink);z-index:9}
-  #legend .li.kx:hover .ex{display:block}
-  #legend .ex b{font-weight:600}
-  #legend .ex .pr{color:var(--muted);margin-top:3px}
+  :is(#legend,#dockRow) .li.kx:hover .ex{display:block}
+  :is(#legend,#dockRow) .ex b{font-weight:600}
+  :is(#legend,#dockRow) .ex .pr{color:var(--muted);margin-top:3px}
   #scen{position:absolute;left:50%;bottom:56px;transform:translateX(-50%);z-index:7;background:var(--panel);border:1px solid var(--fail);border-radius:10px;
     box-shadow:var(--shadow);padding:8px 12px;display:none;align-items:center;gap:12px;max-width:70%}
   #scen.on{display:flex}
@@ -275,7 +291,7 @@
   .lgtag{display:inline-block;min-width:38px;padding:0 6px;border-radius:8px;font:700 9.5px/15px system-ui,sans-serif;text-align:center;margin-right:8px;color:var(--on-tag)}
   .lgtag[data-pick]{cursor:pointer}
   .lgtag[data-pick]:hover{outline:2px solid var(--ink);outline-offset:1px}
-  #legend .hex{margin-left:auto;padding-left:8px;font:10.5px ui-monospace,Consolas,monospace;color:var(--muted)}
+  :is(#legend,#dockRow) .hex{margin-left:auto;padding-left:8px;font:10.5px ui-monospace,Consolas,monospace;color:var(--muted)}
   .lgtag.ext{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
   .lgtag.t-ps{background:var(--s-ps)} .lgtag.t-ar{background:var(--s-ar)} .lgtag.t-bf{background:var(--t-bf)} .lgtag.t-pkg{background:var(--s-pkg);color:var(--on-pkg)}
   .lgtag.t-trm{background:var(--t-trm)} .lgtag.t-xml{background:var(--t-xml)} .lgtag.t-bcf{background:var(--t-bcf)} .lgtag.t-dwg{background:var(--t-dwg)}
@@ -575,6 +591,12 @@
   <input type="color" id="colPick" style="position:absolute;right:320px;bottom:220px;width:1px;height:1px;opacity:0;border:0;padding:0" tabindex="-1" aria-hidden="true">
   <button class="btn" id="openInsights">Выводы анализа</button>
   <div id="legend"></div>
+  <footer id="dock">
+    <button type="button" id="dockBtn" title="Условные обозначения" aria-label="условные обозначения" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+    </button>
+    <div id="dockRow"></div>
+  </footer>
   <div id="scen"></div>
 </main>
 
@@ -586,10 +608,10 @@
 <div id="modal"><div class="win"><header><div><h2 id="modalTitle">Выводы анализа</h2><small id="insSub"></small></div><span class="x" id="closeModal">×</span></header><div class="body" id="insBody"></div></div></div>
 
 <script src="vendor/d3.v7.min.js"></script>
-<script src="data.js?v=81"></script>
-<script src="algorithm-model.js?v=81"></script>
-<script src="facts.js?v=81"></script>
-<script src="npa.js?v=81"></script>
+<script src="data.js?v=82"></script>
+<script src="algorithm-model.js?v=82"></script>
+<script src="facts.js?v=82"></script>
+<script src="npa.js?v=82"></script>
 <script>
 (() => {
 'use strict';
@@ -878,7 +900,7 @@ function fit(animate) {
   const node = gRoot && gRoot.node();
   if (!node) return;
   const bb = node.getBBox();
-  const st = $('#stage'), H = st.clientHeight;
+  const st = $('#stage'), dock = $('#dockRow'), H = st.clientHeight - (dock ? dock.offsetHeight : 0);
   if (!bb.width || !bb.height) return;
   const lg = $('#legend'), lgW = lg && lg.offsetParent && lg.offsetWidth ? lg.offsetWidth + 24 : 0;
   const tb = document.querySelector('.topbar'), top = tb ? tb.getBoundingClientRect().bottom - st.getBoundingClientRect().top + 16 : 70;
@@ -1707,7 +1729,7 @@ function render(opts) {
     $('#svg').style.display = 'none'; $('#rank').style.display = 'none';
     $('#fit').style.visibility = 'hidden'; $('#exportSvg').style.display = 'none';
     renderSidebarState();
-    $('#legend').style.display = 'none'; $('#scen').style.display = 'none';
+    $('#legend').style.display = 'none'; $('#scen').style.display = 'none'; $('#dock').style.display = 'none';
     $('#detail').classList.remove('on');
     window.renderFacts($('#factsView'), visNodes(), S.q, S.sel);
     writeHash(); return;
@@ -1926,7 +1948,31 @@ function pickColor(k) {
   inp.click();
 }
 const GLOS_LINK = '<a class="glos">Словарь терминов</a>';
-function renderLegend() {
+// подвал: те же блоки, что в коробке справа, по колонке на заголовок
+function renderDock() {
+  const row = $('#dockRow');
+  $('#dock').style.display = S.view === 'rank' ? 'none' : '';
+  row.innerHTML = '';
+  let col = null;
+  [...$('#legend').children].forEach(ch => {
+    if (ch.matches('a.glos')) { row.append(ch.cloneNode(true)); col = null; return; }
+    if (ch.tagName === 'H4' || !col) {
+      col = document.createElement('div');
+      col.className = 'dcol' + (ch.textContent.startsWith('Статусы (') ? ' st' : '');
+      row.append(col);
+    }
+    col.append(ch.cloneNode(true));
+  });
+  placeDock();
+}
+// коробка справа стоит над открытым подвалом, чтобы их можно было сравнить
+function placeDock() {
+  const h = document.body.classList.contains('dock-open') && S.view !== 'rank' ? $('#dockRow').offsetHeight : 0;
+  $('#legend').style.bottom = (h ? h + 30 : 12) + 'px';
+}
+
+function renderLegend() { renderLegendBox(); renderDock(); }
+function renderLegendBox() {
   const el = $('#legend');
   if (S.view === 'rank') { el.style.display = 'none'; return; }
   el.style.display = 'block';
@@ -2661,7 +2707,7 @@ function bind() {
   $('#showAgg').addEventListener('change', e => { S.showAgg = e.target.checked; render({ fit: false, relayout: true }); });
   $('#showImplied').addEventListener('change', e => { S.showImplied = e.target.checked; render({ fit: false, relayout: true }); });
   $('#openInsights').addEventListener('click', openInsights);
-  $('#legend').addEventListener('click', ev => {
+  ['#legend', '#dockRow'].forEach(sel => $(sel).addEventListener('click', ev => {
     const t = ev.target;
     if (t.closest('[data-pick]')) { pickColor(t.closest('[data-pick]').dataset.pick); return; }
     if (t.closest('[data-copycol]')) {
@@ -2671,6 +2717,13 @@ function bind() {
     }
     if (t.closest('[data-resetcol]')) { Object.keys(userColors).forEach(v => document.documentElement.style.removeProperty(v)); userColors = {}; saveColors(); render({ relayout: false }); return; }
     if (t.closest('.glos')) openGlossary();
+  }));
+  $('#dockBtn').addEventListener('click', () => {
+    const open = document.body.classList.toggle('dock-open');
+    $('#dockBtn').setAttribute('aria-expanded', open);
+    $('#dockBtn').title = open ? 'Скрыть' : 'Условные обозначения';
+    placeDock();
+    if (!['rank', 'facts'].includes(S.view)) fit(false);
   });
   $('#exportSvg').addEventListener('click', exportSvg);
   $('#closeModal').addEventListener('click', () => $('#modal').classList.remove('on'));
@@ -2685,6 +2738,9 @@ function bind() {
   const placeFinder = () => {
     const f = $('#finder'), tb = document.querySelector('.topbar');
     f.style.top = f.getBoundingClientRect().right + 12 > tb.getBoundingClientRect().left ? '58px' : '12px';
+    const ins = $('#openInsights');
+    ins.style.top = tb.getBoundingClientRect().right + 12 > ins.getBoundingClientRect().left ? '58px' : '12px';
+    placeDock();
   };
   new ResizeObserver(placeFinder).observe(document.querySelector('main'));
   $('#sideBtn').addEventListener('click', () => {
