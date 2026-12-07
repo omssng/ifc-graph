@@ -94,7 +94,9 @@
   .fork.lvl1{margin-left:18px}
   #openInsights{position:absolute;top:12px;right:12px;z-index:7;height:36px}
   /* подвал с условными обозначениями: спрятан внизу, поднимается хлястиком */
-  #dock{position:absolute;left:0;right:0;bottom:0;z-index:8}
+  /* подвал на всю ширину окна и не двигается: боковые панели ложатся поверх него */
+  #dock{position:fixed;left:0;right:0;bottom:0;z-index:8}
+  aside,#detail{position:relative;z-index:20}
   #dockBtn{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:48px;height:21px;padding:0;display:flex;align-items:center;justify-content:center;
     background:var(--panel);color:var(--muted);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;box-shadow:0 -3px 10px rgba(16,24,40,.12);clip-path:inset(-14px -14px 0 -14px);cursor:pointer}
   #dockBtn:hover{color:var(--ink)}
@@ -620,10 +622,10 @@
 <div id="modal"><div class="win"><header><div><h2 id="modalTitle">Выводы анализа</h2><small id="insSub"></small></div><span class="x" id="closeModal">×</span></header><div class="body" id="insBody"></div></div></div>
 
 <script src="vendor/d3.v7.min.js"></script>
-<script src="data.js?v=83"></script>
-<script src="algorithm-model.js?v=83"></script>
-<script src="facts.js?v=83"></script>
-<script src="npa.js?v=83"></script>
+<script src="data.js?v=84"></script>
+<script src="algorithm-model.js?v=84"></script>
+<script src="facts.js?v=84"></script>
+<script src="npa.js?v=84"></script>
 <script>
 (() => {
 'use strict';
